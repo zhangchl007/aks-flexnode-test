@@ -413,6 +413,13 @@ approve_flex_daemon_csrs() {
 
 case "${COMMAND}" in
   join)
+    case "${FLEXNODE_SKIP_AGENT_INSTALL:-false}" in
+      true|false) ;;
+      *)
+        echo "FLEXNODE_SKIP_AGENT_INSTALL must be true or false." >&2
+        exit 2
+        ;;
+    esac
     ensure_helper
     ensure_kubeconfig
     if [[ "${FLEXNODE_JOIN_AUTH_MODE:-managed-identity}" == "bootstrap-token" || "${FLEXNODE_JOIN_AUTH_MODE:-managed-identity}" == "bootstrap-token-managed-identity" ]]; then
@@ -440,8 +447,13 @@ case "${COMMAND}" in
       rm -f "${tmp_config}"
     fi
     copy_to_gpu_host "${CONFIG_OUT}" "/tmp/aks-flex-node-config.json"
+    if [[ "${FLEXNODE_SKIP_AGENT_INSTALL:-false}" != "true" ]]; then
+      run_gpu_host_script 'set -euo pipefail
+        curl -fsSL https://raw.githubusercontent.com/Azure/AKSFlexNode/main/scripts/install.sh | sudo -A bash -s -- --yes
+      '
+    fi
     run_gpu_host_script 'set -euo pipefail
-      curl -fsSL https://raw.githubusercontent.com/Azure/AKSFlexNode/main/scripts/install.sh | sudo bash -s -- --yes
+      command -v aks-flex-node >/dev/null
       sudo install -d -m 0700 /etc/aks-flex-node
       sudo install -m 0600 /tmp/aks-flex-node-config.json /etc/aks-flex-node/config.json
       timeout 15m sudo aks-flex-node start --config /etc/aks-flex-node/config.json
