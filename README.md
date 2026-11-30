@@ -10,6 +10,9 @@ Small sample for attaching an Azure GPU VM to AKS clusters with AKS Flex Node, i
 
 ## Networking Paths And Documentation
 
+See [Azure CNI vs. no-CNI](AKS_CNI_COMPARISON.md) for the networking
+responsibilities, ARM registration differences, and official/source evidence.
+
 The [test runbook](FLEXNODE_CLUSTER_PORTABILITY.md) has three parts:
 
 | Path | Scope and status | Details |

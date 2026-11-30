@@ -4,6 +4,9 @@ This document separates the two tested networking paths from troubleshooting.
 All recorded observations are dated **2026-11-30**, unless marked historical.
 They are not guarantees about later preview releases.
 
+For the official guidance, source evidence, and decision table, see
+[Azure CNI vs. no-CNI](AKS_CNI_COMPARISON.md).
+
 1. [Part 1: Azure CNI](#part-1-azure-cni) - existing A/B clusters, GPU tests,
    host movement, and the observed ARM pool blocker.
 2. [Part 2: no-CNI](#part-2-no-cni-network-plugin-none) - isolated C cluster,
